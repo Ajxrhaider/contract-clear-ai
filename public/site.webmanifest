@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "ContractClear AI by Hizaki Labs",
+  "short_name": "ContractClear AI",
+  "description": "Understand contract terms, identify issues to discuss, and track key obligations. Informational assistance only; not formal legal advice.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7faf8",
+  "theme_color": "#145c45",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "/images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

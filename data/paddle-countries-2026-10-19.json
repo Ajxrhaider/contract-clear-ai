@@ -1,0 +1,1519 @@
+{
+  "retrievedOn": "2026-10-19",
+  "source": "https://api.paddle.com/countries",
+  "count": 252,
+  "countries": [
+    {
+      "iso": "AD",
+      "name": "Andorra",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "AE",
+      "name": "United Arab Emirates",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AF",
+      "name": "Afghanistan",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "AG",
+      "name": "Antigua and Barbuda",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AI",
+      "name": "Anguilla",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AL",
+      "name": "Albania",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "AM",
+      "name": "Armenia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AN",
+      "name": "Netherlands Antilles",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "AO",
+      "name": "Angola",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AQ",
+      "name": "Antarctica",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "AR",
+      "name": "Argentina",
+      "transactionCurrency": "ARS",
+      "allowSales": true
+    },
+    {
+      "iso": "AS",
+      "name": "American Samoa",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AT",
+      "name": "Austria",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "AU",
+      "name": "Australia",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "AW",
+      "name": "Aruba",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "AX",
+      "name": "Aland Islands",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "AZ",
+      "name": "Azerbaijan Republic",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BA",
+      "name": "Bosnia and Herzegovina",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "BB",
+      "name": "Barbados",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BD",
+      "name": "Bangladesh",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BE",
+      "name": "Belgium",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "BF",
+      "name": "Burkina Faso",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BG",
+      "name": "Bulgaria",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "BH",
+      "name": "Bahrain",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BI",
+      "name": "Burundi",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BJ",
+      "name": "Benin",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BL",
+      "name": "Saint Barthelemy",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "BM",
+      "name": "Bermuda",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BN",
+      "name": "Brunei",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BO",
+      "name": "Bolivia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BQ",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BR",
+      "name": "Brazil",
+      "transactionCurrency": "BRL",
+      "allowSales": true
+    },
+    {
+      "iso": "BS",
+      "name": "Bahamas",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BT",
+      "name": "Bhutan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BV",
+      "name": "Bouvet Island",
+      "transactionCurrency": "NOK",
+      "allowSales": true
+    },
+    {
+      "iso": "BW",
+      "name": "Botswana",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "BY",
+      "name": "Belarus",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "BZ",
+      "name": "Belize",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CA",
+      "name": "Canada",
+      "transactionCurrency": "CAD",
+      "allowSales": true
+    },
+    {
+      "iso": "CC",
+      "name": "Cocos Islands",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "CD",
+      "name": "Democratic Republic of Congo",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "CF",
+      "name": "Central African Republic",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "CG",
+      "name": "Congo",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CH",
+      "name": "Switzerland",
+      "transactionCurrency": "CHF",
+      "allowSales": true
+    },
+    {
+      "iso": "CI",
+      "name": "Cote D'Ivoire",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CK",
+      "name": "Cook Islands",
+      "transactionCurrency": "NZD",
+      "allowSales": true
+    },
+    {
+      "iso": "CL",
+      "name": "Chile",
+      "transactionCurrency": "CLP",
+      "allowSales": true
+    },
+    {
+      "iso": "CM",
+      "name": "Cameroon",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CN",
+      "name": "China",
+      "transactionCurrency": "CNY",
+      "allowSales": true
+    },
+    {
+      "iso": "CO",
+      "name": "Colombia",
+      "transactionCurrency": "COP",
+      "allowSales": true
+    },
+    {
+      "iso": "CR",
+      "name": "Costa Rica",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CS",
+      "name": "Serbia and Montenegro",
+      "transactionCurrency": "EUR",
+      "allowSales": false
+    },
+    {
+      "iso": "CU",
+      "name": "Cuba",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "CV",
+      "name": "Cape Verde",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CW",
+      "name": "Curaçao",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "CX",
+      "name": "Christmas Island",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "CY",
+      "name": "Cyprus",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "CZ",
+      "name": "Czech Republic",
+      "transactionCurrency": "CZK",
+      "allowSales": true
+    },
+    {
+      "iso": "DE",
+      "name": "Germany",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "DJ",
+      "name": "Djibouti",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "DK",
+      "name": "Denmark",
+      "transactionCurrency": "DKK",
+      "allowSales": true
+    },
+    {
+      "iso": "DM",
+      "name": "Dominica",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "DO",
+      "name": "Dominican Republic",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "DZ",
+      "name": "Algeria",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "EC",
+      "name": "Ecuador",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "EE",
+      "name": "Estonia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "EG",
+      "name": "Egypt",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "EH",
+      "name": "Western Sahara",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "ER",
+      "name": "Eritrea",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "ES",
+      "name": "Spain",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "ET",
+      "name": "Ethiopia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "FI",
+      "name": "Finland",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "FJ",
+      "name": "Fiji",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "FK",
+      "name": "Falkland Islands",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "FM",
+      "name": "Micronesia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "FO",
+      "name": "Faroe Islands",
+      "transactionCurrency": "DKK",
+      "allowSales": true
+    },
+    {
+      "iso": "FR",
+      "name": "France",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "GA",
+      "name": "Gabon",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GB",
+      "name": "United Kingdom",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "GD",
+      "name": "Grenada",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GE",
+      "name": "Georgia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GF",
+      "name": "French Guiana",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "GG",
+      "name": "Guernsey",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "GH",
+      "name": "Ghana",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GI",
+      "name": "Gibraltar",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "GL",
+      "name": "Greenland",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "GM",
+      "name": "Gambia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GN",
+      "name": "Guinea",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GP",
+      "name": "Guadeloupe",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "GQ",
+      "name": "Equatorial Guinea",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GR",
+      "name": "Greece",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "GS",
+      "name": "S. Georgia/ Sandwich Islands",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "GT",
+      "name": "Guatemala",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GU",
+      "name": "Guam",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GW",
+      "name": "Guinea-Bissau",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "GY",
+      "name": "Guyana",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "HK",
+      "name": "Hong Kong",
+      "transactionCurrency": "HKD",
+      "allowSales": true
+    },
+    {
+      "iso": "HM",
+      "name": "Heard/ Mcdonald Islands",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "HN",
+      "name": "Honduras",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "HR",
+      "name": "Croatia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "HT",
+      "name": "Haiti",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "HU",
+      "name": "Hungary",
+      "transactionCurrency": "HUF",
+      "allowSales": true
+    },
+    {
+      "iso": "ID",
+      "name": "Indonesia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "IE",
+      "name": "Ireland",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "IL",
+      "name": "Israel",
+      "transactionCurrency": "ILS",
+      "allowSales": true
+    },
+    {
+      "iso": "IM",
+      "name": "Isle of Man",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "IN",
+      "name": "India",
+      "transactionCurrency": "INR",
+      "allowSales": true
+    },
+    {
+      "iso": "IO",
+      "name": "Brit. Indian Ocean",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "IQ",
+      "name": "Iraq",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "IR",
+      "name": "Iran",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "IS",
+      "name": "Iceland",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "IT",
+      "name": "Italy",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "JE",
+      "name": "Jersey",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "JM",
+      "name": "Jamaica",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "JO",
+      "name": "Jordan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "JP",
+      "name": "Japan",
+      "transactionCurrency": "JPY",
+      "allowSales": true
+    },
+    {
+      "iso": "KE",
+      "name": "Kenya",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KG",
+      "name": "Kyrgyzstan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KH",
+      "name": "Cambodia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KI",
+      "name": "Kiribati",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "KM",
+      "name": "Comoros",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KN",
+      "name": "Saint Kitts and Nevis Anguilla",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KP",
+      "name": "North Korea",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "KR",
+      "name": "South Korea",
+      "transactionCurrency": "KRW",
+      "allowSales": true
+    },
+    {
+      "iso": "KW",
+      "name": "Kuwait",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KY",
+      "name": "Cayman Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "KZ",
+      "name": "Kazakhstan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LA",
+      "name": "Lao People's DR",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LB",
+      "name": "Lebanon",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LC",
+      "name": "St. Lucia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LI",
+      "name": "Liechtenstein",
+      "transactionCurrency": "CHF",
+      "allowSales": true
+    },
+    {
+      "iso": "LK",
+      "name": "Sri Lanka",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LR",
+      "name": "Liberia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LS",
+      "name": "Lesotho",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "LT",
+      "name": "Lithuania",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "LU",
+      "name": "Luxembourg",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "LV",
+      "name": "Latvia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "LY",
+      "name": "Libyan Arab Jamahiriya",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "MA",
+      "name": "Morocco",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MC",
+      "name": "Monaco",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "MD",
+      "name": "Moldova",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "ME",
+      "name": "Montenegro",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "MF",
+      "name": "Saint Martin",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "MG",
+      "name": "Madagascar",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MH",
+      "name": "Marshall Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MK",
+      "name": "Macedonia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "ML",
+      "name": "Mali",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "MM",
+      "name": "Myanmar",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "MN",
+      "name": "Mongolia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MO",
+      "name": "Macao",
+      "transactionCurrency": "HKD",
+      "allowSales": true
+    },
+    {
+      "iso": "MP",
+      "name": "Northern Mariana Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MQ",
+      "name": "Martinique",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "MR",
+      "name": "Mauritania",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MS",
+      "name": "Montserrat",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MT",
+      "name": "Malta",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "MU",
+      "name": "Mauritius",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MV",
+      "name": "Maldives",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MW",
+      "name": "Malawi",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MX",
+      "name": "Mexico",
+      "transactionCurrency": "MXN",
+      "allowSales": true
+    },
+    {
+      "iso": "MY",
+      "name": "Malaysia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "MZ",
+      "name": "Mozambique",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NA",
+      "name": "Namibia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NC",
+      "name": "New Caledonia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NE",
+      "name": "Niger",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NF",
+      "name": "Norfolk Island",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "NG",
+      "name": "Nigeria",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NI",
+      "name": "Nicaragua",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "NL",
+      "name": "Netherlands",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "NO",
+      "name": "Norway",
+      "transactionCurrency": "NOK",
+      "allowSales": true
+    },
+    {
+      "iso": "NP",
+      "name": "Nepal",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "NR",
+      "name": "Nauru",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "NU",
+      "name": "Niue",
+      "transactionCurrency": "NZD",
+      "allowSales": true
+    },
+    {
+      "iso": "NZ",
+      "name": "New Zealand",
+      "transactionCurrency": "NZD",
+      "allowSales": true
+    },
+    {
+      "iso": "OM",
+      "name": "Oman",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PA",
+      "name": "Panama",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PE",
+      "name": "Peru",
+      "transactionCurrency": "PEN",
+      "allowSales": true
+    },
+    {
+      "iso": "PF",
+      "name": "French Polynesia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "PG",
+      "name": "Papua New Guinea",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PH",
+      "name": "Philippines",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PK",
+      "name": "Pakistan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PL",
+      "name": "Poland",
+      "transactionCurrency": "PLN",
+      "allowSales": true
+    },
+    {
+      "iso": "PM",
+      "name": "Saint Pierre and Miquelon",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "PN",
+      "name": "Pitcairn",
+      "transactionCurrency": "NZD",
+      "allowSales": true
+    },
+    {
+      "iso": "PR",
+      "name": "Puerto Rico",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PS",
+      "name": "Palestine",
+      "transactionCurrency": "ILS",
+      "allowSales": true
+    },
+    {
+      "iso": "PT",
+      "name": "Portugal",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "PW",
+      "name": "Palau",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "PY",
+      "name": "Paraguay",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "QA",
+      "name": "Qatar",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "RE",
+      "name": "Reunion",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "RO",
+      "name": "Romania",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "RS",
+      "name": "Serbia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "RU",
+      "name": "Russia",
+      "transactionCurrency": "RUB",
+      "allowSales": false
+    },
+    {
+      "iso": "RW",
+      "name": "Rwanda",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SA",
+      "name": "Saudi Arabia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SB",
+      "name": "Solomon Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SC",
+      "name": "Seychelles",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SD",
+      "name": "Sudan",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "SE",
+      "name": "Sweden",
+      "transactionCurrency": "SEK",
+      "allowSales": true
+    },
+    {
+      "iso": "SG",
+      "name": "Singapore",
+      "transactionCurrency": "SGD",
+      "allowSales": true
+    },
+    {
+      "iso": "SH",
+      "name": "Saint Helena",
+      "transactionCurrency": "GBP",
+      "allowSales": true
+    },
+    {
+      "iso": "SI",
+      "name": "Slovenia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "SJ",
+      "name": "Svalbard and Jan Mayen",
+      "transactionCurrency": "NOK",
+      "allowSales": true
+    },
+    {
+      "iso": "SK",
+      "name": "Slovakia",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "SL",
+      "name": "Sierra Leone",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SM",
+      "name": "San Marino",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "SN",
+      "name": "Senegal",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SO",
+      "name": "Somalia",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "SR",
+      "name": "Suriname",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SS",
+      "name": "South Sudan",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "ST",
+      "name": "Sao Tome and Principe",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SV",
+      "name": "El Salvador",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "SX",
+      "name": "Sint Maarten",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "SY",
+      "name": "Syrian Arab Republic",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "SZ",
+      "name": "Swaziland",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TC",
+      "name": "Turks and Caicos Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TD",
+      "name": "Chad",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TF",
+      "name": "French Southern Terr.",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "TG",
+      "name": "Togo",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TH",
+      "name": "Thailand",
+      "transactionCurrency": "THB",
+      "allowSales": true
+    },
+    {
+      "iso": "TJ",
+      "name": "Tajikistan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TK",
+      "name": "Tokelau",
+      "transactionCurrency": "NZD",
+      "allowSales": true
+    },
+    {
+      "iso": "TL",
+      "name": "Timor-Leste",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TM",
+      "name": "Turkmenistan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TN",
+      "name": "Tunisia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TO",
+      "name": "Tonga",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TR",
+      "name": "Turkey",
+      "transactionCurrency": "TRY",
+      "allowSales": true
+    },
+    {
+      "iso": "TT",
+      "name": "Trinidad and Tobago",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "TV",
+      "name": "Tuvalu",
+      "transactionCurrency": "AUD",
+      "allowSales": true
+    },
+    {
+      "iso": "TW",
+      "name": "Taiwan",
+      "transactionCurrency": "TWD",
+      "allowSales": true
+    },
+    {
+      "iso": "TZ",
+      "name": "Tanzania",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "UA",
+      "name": "Ukraine",
+      "transactionCurrency": "UAH",
+      "allowSales": true
+    },
+    {
+      "iso": "UG",
+      "name": "Uganda",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "UM",
+      "name": "United States (M.O.I.)",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "US",
+      "name": "United States",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "UY",
+      "name": "Uruguay",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "UZ",
+      "name": "Uzbekistan",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "VA",
+      "name": "Holy See/ Vatican City",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "VC",
+      "name": "Saint Vincent and Grenadines",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "VE",
+      "name": "Venezuela",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "VG",
+      "name": "Virgin Islands (British)",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "VI",
+      "name": "U.S. Virgin Islands",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "VN",
+      "name": "Vietnam",
+      "transactionCurrency": "VND",
+      "allowSales": true
+    },
+    {
+      "iso": "VU",
+      "name": "Vanuatu",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "WF",
+      "name": "Wallis and Futuna",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "WS",
+      "name": "Samoa",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "XK",
+      "name": "Kosovo",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "YE",
+      "name": "Yemen",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    },
+    {
+      "iso": "YT",
+      "name": "Mayotte",
+      "transactionCurrency": "EUR",
+      "allowSales": true
+    },
+    {
+      "iso": "ZA",
+      "name": "South Africa",
+      "transactionCurrency": "ZAR",
+      "allowSales": true
+    },
+    {
+      "iso": "ZM",
+      "name": "Zambia",
+      "transactionCurrency": "USD",
+      "allowSales": true
+    },
+    {
+      "iso": "ZW",
+      "name": "Zimbabwe",
+      "transactionCurrency": "USD",
+      "allowSales": false
+    }
+  ]
+}
