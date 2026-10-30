@@ -43,3 +43,5 @@ Thumbs.db
 /tmp/
 *.local.pdf
 *.local.docx
+.vercel
+.env*
