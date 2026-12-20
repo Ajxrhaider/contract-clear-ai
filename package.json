@@ -14,6 +14,7 @@
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/lib/*.test.ts",
     "test:billing": "node --import tsx --test src/lib/billing-core.test.ts",
     "billing:paddle:provision": "tsx scripts/provision-paddle-catalog.ts",
     "billing:paddle:preview": "tsx scripts/generate-paddle-pricing-preview.ts"

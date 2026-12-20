@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   CircleHelp,
+  Copy,
   FileText,
   Info,
   MessageCircleQuestion,
@@ -22,6 +23,8 @@ export interface AnalyzedPage {
 }
 
 export interface AnalysisResult {
+  /** True only for the local fictional walkthrough; demo results are never persisted. */
+  isDemo?: boolean;
   reportId: string;
   report: ContractReport;
   fileName: string;
@@ -58,6 +61,66 @@ function prettyDate(value: string | null | undefined): string {
 
 function RiskTag({ value }: { value: string }) {
   return <span className={`risk-label risk-label-${value.toLowerCase()}`}>{value} review priority</span>;
+}
+
+/** Let users tailor a suggested negotiation draft and copy it without changing the source report. */
+function EditableCounterProposal({ label, value }: { label: string; value: string }) {
+  const [draft, setDraft] = useState(value);
+  const [copyStatus, setCopyStatus] = useState("");
+
+  async function copyDraft() {
+    const text = draft.trim();
+    if (!text) {
+      setCopyStatus("Add wording before copying.");
+      return;
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = text;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        let copied = false;
+        try {
+          temporaryInput.select();
+          copied = document.execCommand("copy");
+        } finally {
+          temporaryInput.remove();
+        }
+        if (!copied) throw new Error("Clipboard copy was denied");
+      }
+      setCopyStatus("Copied. Review and tailor it before sending.");
+    } catch {
+      setCopyStatus("Copy was blocked. Select the text above and copy it manually.");
+    }
+  }
+
+  return (
+    <div className="counterproposal-editor">
+      <label>
+        <strong>{label}</strong>
+        <textarea
+          className="form-control"
+          rows={3}
+          maxLength={2000}
+          value={draft}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setCopyStatus("");
+          }}
+        />
+      </label>
+      <button className="button button-secondary button-small" type="button" onClick={() => void copyDraft()} disabled={!draft.trim()}>
+        <Copy size={13} aria-hidden="true" /> Copy wording
+      </button>
+      <span className="counterproposal-status" role="status" aria-live="polite">{copyStatus}</span>
+    </div>
+  );
 }
 
 function ChatPanel({ result, isPro }: { result: AnalysisResult; isPro: boolean }) {
@@ -105,6 +168,12 @@ function ChatPanel({ result, isPro }: { result: AnalysisResult; isPro: boolean }
     } finally {
       setPending(false);
     }
+  }
+
+  if (result.isDemo) {
+    return (
+      <div className="info-banner"><Info size={16} /> This synthetic walkthrough has no live document Q&amp;A. Nothing was uploaded or sent to an AI provider.</div>
+    );
   }
 
   if (!isPro) {
@@ -248,9 +317,9 @@ function ClausesPanel({ result }: { result: AnalysisResult }) {
                 <p className="clause-title-group"><strong>Why it may matter:</strong> {clause.whyItMatters}</p>
                 <details className="clause-actions">
                   <summary><ChevronDown size={13} /> Suggested discussion wording</summary>
-                  <div className="counterproposal"><strong>Polite:</strong> {clause.counterProposals.polite}</div>
-                  <div className="counterproposal"><strong>More direct:</strong> {clause.counterProposals.firm}</div>
-                  <div className="counterproposal"><strong>Formal wording to review with counsel:</strong> {clause.counterProposals.legal}</div>
+                  <EditableCounterProposal label="Polite draft" value={clause.counterProposals.polite} />
+                  <EditableCounterProposal label="More direct draft" value={clause.counterProposals.firm} />
+                  <EditableCounterProposal label="Formal draft to review with counsel" value={clause.counterProposals.legal} />
                 </details>
               </div>
             </article>
@@ -284,17 +353,19 @@ export function ReportView({
 }) {
   const [tab, setTab] = useState<Tab>("overview");
   const report = result.report;
-  const expiration = result.reportExpiresAt
-    ? `Temporary report; it expires around ${new Date(result.reportExpiresAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })}.`
-    : result.vaultStored
-      ? "Stored in your enabled Vault. You can delete it or turn Vault off in your dashboard."
-      : "Temporary report; stored for up to 24 hours.";
+  const expiration = result.isDemo
+    ? "Synthetic sample only · no upload, AI request, or report storage."
+    : result.reportExpiresAt
+      ? `Temporary report; it expires around ${new Date(result.reportExpiresAt).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })}.`
+      : result.vaultStored
+        ? "Stored in your enabled Vault. You can delete it or turn Vault off in your dashboard."
+        : "Temporary report; stored for up to 24 hours.";
 
   return (
     <section className="results-region" aria-labelledby="results-title">
       <div className="results-heading">
         <div>
-          <span className="eyebrow"><span className="eyebrow-dot" /> Contract review ready</span>
+          <span className="eyebrow"><span className="eyebrow-dot" /> {result.isDemo ? "Synthetic demo walkthrough" : "Contract review ready"}</span>
           <h2 id="results-title">{result.fileName}</h2>
           <p>{result.coverageLabel ?? `${result.analyzedPageCount} page(s) analyzed · ${result.fullScan ? "Full scan" : "Free preview"}`} · {expiration}</p>
         </div>
