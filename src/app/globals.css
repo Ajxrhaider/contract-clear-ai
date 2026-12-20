@@ -245,6 +245,9 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .error-banner { border: 1px solid #f1d4d0; background: var(--red-soft); color: #7d3029; }
 .success-banner { border: 1px solid #cbe7d4; background: #eff8f1; color: #23543b; }
 .info-banner { border: 1px solid #d5e5ee; background: var(--blue-soft); color: #35596f; }
+.demo-callout { align-items: center; justify-content: space-between; margin: 0 0 16px; }
+.demo-callout > span { flex: 1; min-width: 0; }
+.demo-callout .button { flex: 0 0 auto; }
 .warning-banner { border: 1px solid #f1dfbe; background: var(--amber-soft); color: #78510f; }
 .error-banner svg, .success-banner svg, .info-banner svg, .warning-banner svg { flex: 0 0 auto; margin-top: 1px; }
 .loading-card { display: grid; place-items: center; min-height: 240px; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: #fff; text-align: center; }
@@ -319,8 +322,16 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .verification-note.is-unverified { color: var(--amber); }
 .clause-actions { display: grid; gap: 4px; }
 .clause-actions summary { color: var(--forest); font-size: 10px; font-weight: 800; cursor: pointer; }
-.counterproposal { padding: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-.counterproposal strong { color: var(--ink-soft); }
+.counterproposal-editor { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 7px 10px; padding: 9px 0 0; }
+.counterproposal-editor label { display: grid; gap: 5px; min-width: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.counterproposal-editor label strong { color: var(--ink-soft); }
+.counterproposal-editor textarea { min-height: 64px; resize: vertical; font-size: 11px; line-height: 1.5; }
+.counterproposal-editor > .button { min-height: 38px; }
+.counterproposal-status { grid-column: 1 / -1; min-height: 1.4em; color: var(--forest); font-size: 10px; }
+@media (max-width: 520px) {
+  .counterproposal-editor { grid-template-columns: 1fr; }
+  .counterproposal-editor > .button { width: 100%; }
+}
 .missing-list { display: grid; gap: 9px; }
 .missing-card { padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
 .missing-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
@@ -761,6 +772,8 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 520px) {
+  .demo-callout { align-items: stretch; flex-direction: column; }
+  .demo-callout .button { width: 100%; }
   .phase4-plan-grid, .purchase-grid, .team-grid { grid-template-columns: 1fr; }
   .billing-provider-option { min-width: 100%; }
   .billing-provider-selector { display: grid; grid-template-columns: 1fr; width: 100%; }

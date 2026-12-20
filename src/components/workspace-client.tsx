@@ -22,6 +22,7 @@ import type { BillingProductKey } from "@/lib/billing-catalog";
 import type { VersionComparison } from "@/lib/gemini";
 import { CheckoutButton } from "@/components/checkout-button";
 import { ReportView, type AnalysisResult } from "@/components/report-view";
+import { DEMO_ANALYSIS_RESULT } from "@/lib/demo-contract";
 
 interface PendingPayment {
   provider: "paystack" | "paddle";
@@ -133,6 +134,14 @@ export function WorkspaceClient() {
     setError("");
     setNotice("");
     setAcknowledged(false);
+  }
+
+  function showSyntheticDemo() {
+    setResult(DEMO_ANALYSIS_RESULT);
+    setComparison(null);
+    setError("");
+    setNotice("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function analyze() {
@@ -257,6 +266,13 @@ export function WorkspaceClient() {
               <button type="button" role="tab" aria-selected={mode === "analyze"} onClick={() => { setMode("analyze"); setError(""); }}><FileText size={15} /> Review one contract</button>
               <button type="button" role="tab" aria-selected={mode === "compare"} onClick={() => { setMode("compare"); setError(""); }}><GitCompareArrows size={15} /> Compare versions {!canCompare ? <LockKeyhole size={13} /> : null}</button>
             </div>
+
+            {mode === "analyze" ? (
+              <div className="info-banner demo-callout" role="note">
+                <span><strong>Explore without an upload.</strong> Open a fictional sample report. It makes no model request and stores nothing.</span>
+                <button className="button button-secondary button-small" type="button" onClick={showSyntheticDemo}>View synthetic demo</button>
+              </div>
+            ) : null}
 
             {mode === "compare" && !canCompare ? (
               <section className="workspace-card feature-gate">
