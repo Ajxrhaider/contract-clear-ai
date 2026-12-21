@@ -23,6 +23,7 @@ import type { VersionComparison } from "@/lib/gemini";
 import { CheckoutButton } from "@/components/checkout-button";
 import { ReportView, type AnalysisResult } from "@/components/report-view";
 import { DEMO_ANALYSIS_RESULT } from "@/lib/demo-contract";
+import { validateContractUpload } from "@/lib/upload-validation";
 
 interface PendingPayment {
   provider: "paystack" | "paddle";
@@ -43,11 +44,6 @@ interface ComparisonResult {
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.ceil(bytes / 1024)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-}
-
-function isAcceptedFile(file: File): boolean {
-  const name = file.name.toLowerCase();
-  return name.endsWith(".pdf") || name.endsWith(".docx");
 }
 
 export function WorkspaceClient() {
@@ -103,8 +99,9 @@ export function WorkspaceClient() {
   function updateFile(event: ChangeEvent<HTMLInputElement>) {
     const nextFile = event.target.files?.[0] ?? null;
     if (!nextFile) return;
-    if (!isAcceptedFile(nextFile)) {
-      setError("Choose a PDF or DOCX file with selectable text.");
+    const validationError = validateContractUpload(nextFile);
+    if (validationError) {
+      setError(validationError);
       event.target.value = "";
       return;
     }
@@ -115,8 +112,9 @@ export function WorkspaceClient() {
   function updateCompareFile(which: "v1" | "v2", event: ChangeEvent<HTMLInputElement>) {
     const nextFile = event.target.files?.[0] ?? null;
     if (!nextFile) return;
-    if (!isAcceptedFile(nextFile)) {
-      setError("Choose a PDF or DOCX file for each version.");
+    const validationError = validateContractUpload(nextFile);
+    if (validationError) {
+      setError(`${validationError} Each version must be a valid file.`);
       event.target.value = "";
       return;
     }

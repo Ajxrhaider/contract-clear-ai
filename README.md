@@ -170,7 +170,7 @@ scripts/
 
 ## Local runtime troubleshooting
 
-- If `npm run typecheck`, `npm run lint`, or `npm run build` reports that `@paddle/paddle-js`, `@paddle/paddle-node-sdk`, `dotenv`, or `@eslint/js` cannot be found, make sure the Phase 4 `package.json` **and** `package-lock.json` are present, then run `npm ci` from the project root. Use Node 20.19+ (Node 22 LTS recommended).
+- If `npm run typecheck`, `npm run lint`, or `npm run build` reports that `@paddle/paddle-js`, `@paddle/paddle-node-sdk`, `dotenv`, or `@eslint/js` cannot be found, make sure the Phase 4 `package.json` **and** `package-lock.json` are present, then run `npm ci` from the project root. Use Node.js 22 or newer (required by the current Gemini SDK).
 - `POST /api/analyze` returning `AI_NOT_CONFIGURED` means the AI key/provider setup is missing or rejected. `AI_PROVIDER=gemini` uses `GEMINI_API_KEY` and defaults to `gemini-2.5-flash`; DeepSeek requires `AI_PROVIDER=deepseek`, `DEEPSEEK_API_KEY`, and a supported model. Check provider access and quota. Provider API failures now log only a safe error name/status/code—not the key, contract text, or provider response body.
 - Google OAuth must return a verified Google email. For local development, add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI and add the account as a test user if the OAuth consent screen is in testing mode. The sign-in callback validates Google's `email_verified` profile claim.
 - `CredentialsSignin` means no matching verified Credentials account was accepted (for example, the password is wrong, email is not verified, the account is Google-only, or registration failed). A successful Credentials registration returns HTTP 202; the user must follow the verification email before password sign-in.
@@ -224,7 +224,7 @@ JSON body includes `{ "reportId", "documentSessionToken", "pages", "question" }`
 
 ## Requirements and local setup
 
-- Node.js **20.19 or newer** (Node 22 LTS recommended) and npm.
+- Node.js **22 or newer** and npm (required by the current Gemini SDK).
 - MongoDB with replica-set transaction support (for example, MongoDB Atlas).
 - AI provider credentials for analysis, Resend for verification/invitations, and provider sandbox credentials for payment testing.
 
