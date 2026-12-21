@@ -211,12 +211,15 @@ function durationNumber(value: string): number | null {
 function extractDurations(text: string): Set<string> {
   const durations = new Set<string>();
   const pattern =
-    /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty-five|forty|sixty|ninety)\s*[- ]?\s*(?:business\s+|calendar\s+)?(days?|weeks?|months?|years?)\b/gi;
+    /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty-five|forty|sixty|ninety)(?:\s*\(\s*(\d+)\s*\))?\s*[- ]?\s*(?:business\s+|calendar\s+)?(days?|weeks?|months?|years?)\b/gi;
 
   for (const match of text.matchAll(pattern)) {
-    const amount = durationNumber(match[1]);
+    // Common legal drafting writes a duration in words followed by a numeric
+    // clarification, for example “thirty (30) days”. Prefer the explicit
+    // number in parentheses so it matches metadata reported as “30 days”.
+    const amount = durationNumber(match[2] ?? match[1]);
     if (amount === null) continue;
-    const unit = match[2].toLowerCase().replace(/s$/, "");
+    const unit = match[3].toLowerCase().replace(/s$/, "");
     durations.add(`${amount}:${unit}`);
   }
   return durations;
