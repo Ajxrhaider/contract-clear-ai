@@ -12,6 +12,7 @@ import { compareContractVersions } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { reservePlanScan, releasePlanScan, type PlanScanReservation } from "@/lib/plan-access";
 import { restorePii, scrubPii } from "@/lib/pii-scrubber";
+import { readBoundedFormData, RequestBodyLimitError } from "@/lib/bounded-form-data";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -45,18 +46,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       });
     }
 
-    const contentLength = Number(request.headers.get("content-length"));
-    if (
-      Number.isFinite(contentLength) &&
-      contentLength > 2 * getMaxUploadBytes() + 128_000
-    ) {
-      return errorResponse("The combined upload is too large. Use smaller PDF or DOCX files.", 413, "REQUEST_TOO_LARGE");
-    }
-
     let formData: FormData;
     try {
-      formData = await request.formData();
-    } catch {
+      formData = await readBoundedFormData(request, 2 * getMaxUploadBytes() + 128_000);
+    } catch (error) {
+      if (error instanceof RequestBodyLimitError) {
+        return errorResponse("The combined upload is too large. Use smaller PDF or DOCX files.", 413, "REQUEST_TOO_LARGE");
+      }
       return errorResponse("The comparison upload could not be read.", 400, "INVALID_MULTIPART");
     }
 

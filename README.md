@@ -4,7 +4,7 @@ ContractClear AI is an informational contract-understanding and issue-spotting p
 
 > **Important:** Have a qualified legal practitioner review important agreements before you act or sign. Product findings are automated screening cues and do not determine enforceability, compliance, or legal outcome.
 
-The Phase 4 delivery includes `PHASE-4-CODE.md`, a complete pasteable text snapshot of the current source/configuration/data files (no secrets or installed dependencies), and `contract-clear-ai-phase4.zip`, the ready-to-install project archive. The archive excludes runtime build output, installed dependencies, local environment secrets, and obsolete Phase 2/3 text snapshots; it includes the current source, `README.md`, `.env.example`, lockfile, and fixed pricing datasets.
+The Phase 4 delivery includes `PHASE-4-CODE.md`, a complete pasteable text snapshot of the current source/configuration/data files (no secrets or installed dependencies), and `contract-clear-ai-phase4.zip`, the ready-to-install project archive. The archive excludes runtime build output, installed dependencies, local environment secrets, and obsolete Phase 2/3 text snapshots; it includes the current source, `README.md`, `.env.example`, lockfile, and fixed pricing datasets. For AfeesHost cPanel test hosting, see [`docs/cpanel-test-deployment.md`](docs/cpanel-test-deployment.md); it is a preparation checklist, not evidence of a completed deployment.
 
 ## Product and legal guardrails
 
@@ -111,7 +111,7 @@ The dashboard’s **Stop next renewal** action schedules cancellation through Pa
 
 ## Architecture
 
-The app uses Next.js App Router, TypeScript, Tailwind CSS, Auth.js v5 (`next-auth@beta`), MongoDB/Mongoose, Zod, `pdf-parse` v2, Mammoth, the Google GenAI SDK (optional DeepSeek fallback), Paystack REST APIs, Paddle Node/JS SDKs, and jsPDF.
+The app uses Next.js App Router, TypeScript, Tailwind CSS, Auth.js v5 (`next-auth@beta`), MongoDB/Mongoose, Zod, `pdf-parse` v2, Mammoth, the Google GenAI SDK (Gemini), optional DeepSeek/Groq model providers, Paystack REST APIs, Paddle Node/JS SDKs, and jsPDF.
 
 ```text
 src/
@@ -171,7 +171,7 @@ scripts/
 ## Local runtime troubleshooting
 
 - If `npm run typecheck`, `npm run lint`, or `npm run build` reports that `@paddle/paddle-js`, `@paddle/paddle-node-sdk`, `dotenv`, or `@eslint/js` cannot be found, make sure the Phase 4 `package.json` **and** `package-lock.json` are present, then run `npm ci` from the project root. Use Node.js 22 or newer (required by the current Gemini SDK).
-- `POST /api/analyze` returning `AI_NOT_CONFIGURED` means the AI key/provider setup is missing or rejected. `AI_PROVIDER=gemini` uses `GEMINI_API_KEY` and defaults to `gemini-2.5-flash`; DeepSeek requires `AI_PROVIDER=deepseek`, `DEEPSEEK_API_KEY`, and a supported model. Check provider access and quota. Provider API failures now log only a safe error name/status/code—not the key, contract text, or provider response body.
+- `POST /api/analyze` returning `AI_NOT_CONFIGURED` means the AI key/provider setup is missing or rejected. `AI_PROVIDER` supports `gemini` (default; `GEMINI_API_KEY` or `GOOGLE_API_KEY`), `deepseek` (`DEEPSEEK_API_KEY`), or `groq` (`GROQ_API_KEY`); choose a model supported by the selected account. Check current provider access, data terms, and quota. Provider API failures log only a safe error name/status/code—not the key, contract text, or provider response body. Retries and sequential fallbacks may increase usage/cost.
 - Google OAuth must return a verified Google email. For local development, add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI and add the account as a test user if the OAuth consent screen is in testing mode. The sign-in callback validates Google's `email_verified` profile claim.
 - `CredentialsSignin` means no matching verified Credentials account was accepted (for example, the password is wrong, email is not verified, the account is Google-only, or registration failed). A successful Credentials registration returns HTTP 202; the user must follow the verification email before password sign-in.
 - `POST /api/auth/register` HTTP 503 can indicate missing Resend settings, an unreachable MongoDB deployment, or a rejected email send. Check the JSON response in the browser Network panel: it distinguishes missing email configuration from the generic account-service failure. Required settings include `MONGODB_URI`, `RESEND_API_KEY`, `EMAIL_FROM` using a sender from a verified Resend domain, and `NEXT_PUBLIC_APP_URL`. Confirm the MongoDB network allow-list and credentials. Do not share `.env.local`, passwords, or API keys when requesting help.

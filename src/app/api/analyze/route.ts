@@ -16,6 +16,7 @@ import { reservePlanScan, releasePlanScan, type PlanScanReservation } from "@/li
 import { consumeGuestScanPass, consumePaddleGuestScanPass, PaystackEntitlementError, PaystackServiceError, restoreGuestScanPass } from "@/lib/paystack";
 import { restorePii, scrubPii } from "@/lib/pii-scrubber";
 import { runDeterministicVerification } from "@/lib/deterministic-verifier";
+import { readBoundedFormData, RequestBodyLimitError } from "@/lib/bounded-form-data";
 import { connectToDatabase } from "@/lib/mongodb";
 import ContractReport, { TEMPORARY_REPORT_TTL_MS } from "@/models/ContractReport";
 
@@ -87,15 +88,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       });
     }
 
-    const contentLength = Number(request.headers.get("content-length"));
-    if (Number.isFinite(contentLength) && contentLength > getMaxUploadBytes() + 128_000) {
-      return errorResponse("The upload is too large. Upload a smaller PDF or DOCX file.", 413, "REQUEST_TOO_LARGE");
-    }
-
     let formData: FormData;
     try {
-      formData = await request.formData();
-    } catch {
+      formData = await readBoundedFormData(request, getMaxUploadBytes() + 128_000);
+    } catch (error) {
+      if (error instanceof RequestBodyLimitError) {
+        return errorResponse("The upload is too large. Upload a smaller PDF or DOCX file.", 413, "REQUEST_TOO_LARGE");
+      }
       return errorResponse("The upload form could not be read. Check the file and try again.", 400, "INVALID_MULTIPART");
     }
 
