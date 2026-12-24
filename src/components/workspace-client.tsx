@@ -107,6 +107,8 @@ export function WorkspaceClient() {
     }
     setError("");
     setFile(nextFile);
+    // Reset the native input so selecting the same file again still emits change.
+    event.target.value = "";
   }
 
   function updateCompareFile(which: "v1" | "v2", event: ChangeEvent<HTMLInputElement>) {
@@ -121,6 +123,8 @@ export function WorkspaceClient() {
     setError("");
     if (which === "v1") setFileV1(nextFile);
     else setFileV2(nextFile);
+    // Reset the native input so selecting the same version again still emits change.
+    event.target.value = "";
   }
 
   function resetReview() {
@@ -297,23 +301,28 @@ export function WorkspaceClient() {
                 </div>
 
                 {mode === "analyze" ? (
-                  <label className="upload-zone" htmlFor="contract-file">
-                    <input id="contract-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={updateFile} />
-                    {file ? (
-                      <span className="file-selected"><FileText size={21} /><span className="file-selected-copy"><strong>{file.name}</strong><span>{formatBytes(file.size)} · PDF or DOCX</span></span><span aria-hidden="true" className="file-clear-icon"><X size={16} /></span></span>
-                    ) : (
-                      <span><span className="upload-icon"><Upload size={21} /></span><strong>Choose a contract to review</strong><small>Text-based PDF or DOCX · Maximum 4 MiB · Scanned-image OCR is not included</small></span>
-                    )}
-                  </label>
+                  <div className="upload-field">
+                    <label className="upload-zone" htmlFor="contract-file">
+                      <input id="contract-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={updateFile} />
+                      {file ? (
+                        <span className="file-selected"><FileText size={21} /><span className="file-selected-copy"><strong>{file.name}</strong><span>{formatBytes(file.size)} · PDF or DOCX</span></span></span>
+                      ) : (
+                        <span><span className="upload-icon"><Upload size={21} /></span><strong>Choose a contract to review</strong><small>Text-based PDF or DOCX · Maximum 4 MiB · Scanned-image OCR is not included</small></span>
+                      )}
+                    </label>
+                    {file ? <button className="button button-quiet button-small upload-clear" type="button" onClick={() => { setFile(null); setError(""); }}> <X size={14} /> Remove selected file</button> : null}
+                  </div>
                 ) : (
                   <div className="compare-grid">
                     <div className="compare-upload">
                       <label htmlFor="compare-v1">Earlier version</label>
                       <label className="upload-zone" htmlFor="compare-v1"><input id="compare-v1" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(event) => updateCompareFile("v1", event)} />{fileV1 ? <span className="file-selected"><FileText size={19} /><span className="file-selected-copy"><strong>{fileV1.name}</strong><span>{formatBytes(fileV1.size)}</span></span></span> : <span><Upload size={18} /><small>Choose earlier PDF or DOCX</small></span>}</label>
+                      {fileV1 ? <button className="button button-quiet button-small upload-clear" type="button" onClick={() => { setFileV1(null); setError(""); }}><X size={14} /> Remove earlier version</button> : null}
                     </div>
                     <div className="compare-upload">
                       <label htmlFor="compare-v2">Updated version</label>
                       <label className="upload-zone" htmlFor="compare-v2"><input id="compare-v2" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(event) => updateCompareFile("v2", event)} />{fileV2 ? <span className="file-selected"><FileText size={19} /><span className="file-selected-copy"><strong>{fileV2.name}</strong><span>{formatBytes(fileV2.size)}</span></span></span> : <span><Upload size={18} /><small>Choose updated PDF or DOCX</small></span>}</label>
+                      {fileV2 ? <button className="button button-quiet button-small upload-clear" type="button" onClick={() => { setFileV2(null); setError(""); }}><X size={14} /> Remove updated version</button> : null}
                     </div>
                   </div>
                 )}
