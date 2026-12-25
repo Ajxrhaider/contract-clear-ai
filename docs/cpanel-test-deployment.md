@@ -20,13 +20,15 @@ Set up a **separate application** for the test hostname. Do not point it at the 
 | Application mode | Production |
 | Application root | A private path such as `~/apps/contractclear-test` (not `public_html`); use the exact path cPanel/Git Version Control requires |
 | Application URL | `contractclear-test.hizakilabs.com` at `/` only after the subdomain/TLS are confirmed by the account owner |
-| Startup file | `app.js` |
+| Startup file | `app.js` (required for the cPanel-only Basic Auth gate; do not substitute `npm start`) |
+| Test access gate | Set `CPANEL_TEST_USER` and `CPANEL_TEST_PASSWORD` in this app's environment; the startup server refuses to start without a valid pair and sends a 401 challenge before forwarding any URL to Next.js |
+| TLS | Enable HTTPS and HTTP-to-HTTPS redirect at the host before sharing access; never send Basic Auth credentials over plain HTTP |
 | Port | Let Passenger/cPanel assign `PORT`; do not hard-code or expose a port in DNS/firewall rules |
 | Repository | Git Version Control clone of the approved test revision; keep `.env.local`, generated Paddle catalog files, uploads, and database dumps out of Git |
 | Build/install | In the cPanel app's Node 22 environment: `npm ci`, then `npm run build` |
 | Restart | Use cPanel's Node app restart action after installing/building or changing environment values |
 
-`app.js` uses Next's Node handler, binds to `0.0.0.0`, and validates Passenger's `PORT`. The normal `npm start` remains `next start --hostname 0.0.0.0`. Test the actual cPanel startup path before relying on it; local startup testing does not certify AfeesHost's Passenger behavior.
+`app.js` uses Next's Node handler, binds to `0.0.0.0`, validates Passenger's `PORT`, and requires `CPANEL_TEST_USER` plus a 24–256-byte `CPANEL_TEST_PASSWORD`. Its Basic Auth challenge protects every request before Next.js handles pages, assets, APIs, or webhook paths. This guard applies only when the cPanel app is launched through `app.js`; the normal `npm start` remains `next start --hostname 0.0.0.0` and does not enable the test gate. Test the actual cPanel startup path before relying on it; local startup testing does not certify AfeesHost's Passenger behavior. Ensure the host forces HTTPS before the challenge and never share the test credential over HTTP. An upstream IP allowlist remains recommended as a second layer.
 
 **Before proceeding, ask AfeesHost support/account owner to confirm:** Passenger/Node.js Application Manager can run a Next.js 16 dynamic app using a custom startup file; `PORT` is set for the application and proxied from the mapped hostname; the app can run Node 22.24.0; outbound TLS connections to MongoDB and the selected providers are permitted; maximum request-body size exceeds 4 MiB plus multipart overhead for analysis and 8 MiB plus multipart overhead for comparison; request/Passenger timeout permits the intended AI request; persistent disk and memory/CPU limits are adequate for `npm ci`, `next build`, PDF/DOCX extraction, and a single Node worker. Also obtain the cPanel account's outbound IP for a narrow MongoDB allow-list. SSH details are not yet verified, so do not assume a terminal, Git deploy key, or shell command is available.
 
@@ -38,6 +40,8 @@ Put settings in cPanel's **test application's environment-variable UI** if avail
 
 | Variable | Purpose |
 |---|---|
+| `CPANEL_TEST_USER` | Username for the cPanel-only HTTP Basic Auth gate in `app.js`; use a unique test-only value |
+| `CPANEL_TEST_PASSWORD` | Password for that gate; at least 24 UTF-8 bytes, unique to the test app, never reused or committed |
 | `AUTH_SECRET` | Auth.js session signing secret; generate a unique test value (32+ random bytes); never reuse production |
 | `ANALYSIS_SESSION_SECRET` | Optional separate HMAC key for signed document-session tokens; if blank the app uses `AUTH_SECRET` |
 | `MONGODB_URI` | Test-only MongoDB connection string and database name; use a separate Atlas project/cluster or database user restricted to the test database |
@@ -109,6 +113,7 @@ PORT=3188 NODE_ENV=production npm run start:cpanel
 
 For the cPanel smoke test, use the Passenger startup file `app.js` rather than the last command, and verify in browser/network tools:
 
+- Missing credentials prevent startup; without a valid Basic Auth header, every path returns `401` and a `WWW-Authenticate` challenge. Valid test credentials allow the test app through. Confirm the host uses HTTPS and the password is never sent over HTTP.
 - HTTPS homepage, sign-in/register pages, CSS, and static assets load under the test hostname.
 - Built-in synthetic demo displays; no AI key, upload, database write, or payment is needed for that route.
 - Upload rejects unsupported, empty, and >4 MiB files client-side and server-side; verify proxy request-size behavior.
