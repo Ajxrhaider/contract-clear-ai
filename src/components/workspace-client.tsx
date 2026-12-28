@@ -333,12 +333,13 @@ export function WorkspaceClient() {
                 </label>
 
                 {error ? <div className="error-banner workspace-error" role="alert"><AlertCircle size={16} /> {error}</div> : null}
-                <div className="workspace-submit-row">
+                <div className="workspace-submit-row" aria-busy={pending}>
                   <span className="upload-note"><ShieldCheck size={15} /> Common Nigerian ID and contact patterns are masked before AI processing. Reports expire after 24 hours unless eligible Vault storage is explicitly enabled.</span>
                   <button className="button button-primary" type="button" onClick={() => void (mode === "analyze" ? analyze() : compare())} disabled={pending || !acknowledged || (mode === "analyze" ? !file : !fileV1 || !fileV2)}>
-                    {pending ? <><span className="spinner spinner-small" /> {mode === "analyze" ? "Reviewing…" : "Comparing…"}</> : <>{mode === "analyze" ? "Review contract" : "Compare versions"} <ArrowRight size={15} /></>}
+                    {pending ? <><span className="spinner spinner-small" aria-hidden="true" /> {mode === "analyze" ? "Reviewing…" : "Comparing…"}</> : <>{mode === "analyze" ? "Review contract" : "Compare versions"} <ArrowRight size={15} /></>}
                   </button>
                 </div>
+                {pending ? <p className="workspace-tier-note" role="status" aria-live="polite">{mode === "analyze" ? "Extracting text and requesting AI review. The provider request is time-limited; if it times out, try a smaller document." : "Comparing both versions. The provider request is time-limited; if it times out, try smaller files."}</p> : null}
                 {mode === "analyze" && selectedPlan === "free" ? <p className="workspace-tier-note"><Sparkles size={13} /> Free preview analyzes the first 2 pages. For the full document, choose a one-off scan or paid plan.</p> : null}
               </section>
             )}

@@ -17,6 +17,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test src/lib/*.test.ts",
     "test:billing": "node --import tsx --test src/lib/billing-core.test.ts",
+    "verify:mongodb:test": "tsx scripts/verify-test-mongodb.ts",
+    "check:local-setup": "node scripts/check-local-setup.mjs",
     "billing:paddle:provision": "tsx scripts/provision-paddle-catalog.ts",
     "billing:paddle:preview": "tsx scripts/generate-paddle-pricing-preview.ts"
   },

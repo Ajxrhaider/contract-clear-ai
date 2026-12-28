@@ -49,7 +49,7 @@ export async function PATCH(request: Request): Promise<NextResponse> {
     const updated = await User.findOneAndUpdate(
       { _id: user._id, plan: { $in: ["pro", "lifetime"] } },
       { $set: preferenceUpdate },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (!updated) return errorResponse("The account plan changed. Refresh and try again.", 409, "PLAN_CHANGED");
 

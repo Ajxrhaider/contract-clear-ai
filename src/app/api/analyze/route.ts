@@ -11,6 +11,7 @@ import {
 } from "@/lib/document-extractor";
 import { assertDocumentSessionSecretConfigured, createDocumentSessionToken } from "@/lib/document-session";
 import { analyzeContract } from "@/lib/gemini";
+import { isProviderTimeoutError } from "@/lib/ai-timeout";
 import { checkRateLimit, getClientAddress } from "@/lib/rate-limit";
 import { reservePlanScan, releasePlanScan, type PlanScanReservation } from "@/lib/plan-access";
 import { consumeGuestScanPass, consumePaddleGuestScanPass, PaystackEntitlementError, PaystackServiceError, restoreGuestScanPass } from "@/lib/paystack";
@@ -247,6 +248,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
     if (error instanceof PaystackServiceError) {
       return errorResponse(error.message, error.statusCode, "PAYMENT_SERVICE_UNAVAILABLE");
+    }
+    if (isProviderTimeoutError(error)) {
+      console.warn("[ContractClear AI] AI provider exceeded the analysis time budget:", safeErrorDiagnostic(error));
+      return errorResponse("The AI service took too long to respond. Try again shortly or use a smaller document.", 504, "AI_PROVIDER_TIMEOUT");
     }
     if (providerUnavailable(error)) {
       console.error("[ContractClear AI] AI provider configuration/authorization failed:", safeErrorDiagnostic(error));

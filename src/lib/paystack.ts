@@ -313,7 +313,7 @@ export async function consumeGuestScanPass(input: {
   const consumed = await PaymentIntent.findOneAndUpdate(
     { _id: intent._id, status: "paid", expiresAt: { $gt: new Date() } },
     { $set: { status: "consumed", consumedAt: new Date() } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   if (!consumed) throw new PaystackEntitlementError("This single-scan payment has already been used or expired.", 409);
   return { reference: transaction.reference, email };
@@ -340,7 +340,7 @@ export async function consumePaddleGuestScanPass(input: {
   const consumed = await PaymentIntent.findOneAndUpdate(
     { _id: intent._id, status: "paid", expiresAt: { $gt: new Date() } },
     { $set: { status: "consumed", consumedAt: new Date() } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   if (!consumed) throw new PaystackEntitlementError("This single-scan payment has already been used or expired.", 409);
   return { reference: input.reference, email };

@@ -423,7 +423,7 @@ async function claimWebhookEvent(eventKey: string, eventName: string, reference:
       ],
     },
     { $set: { status: "processing", leaseUntil: new Date(now.getTime() + 60_000) } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   return Boolean(claimed);
 }

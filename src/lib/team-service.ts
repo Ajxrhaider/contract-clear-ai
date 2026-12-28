@@ -37,7 +37,7 @@ export async function expireTeamInvitations(teamId: Types.ObjectId): Promise<voi
     const updated = await TeamInvitation.findOneAndUpdate(
       { _id: invitation._id, status: "pending", expiresAt: { $lte: new Date() } },
       { $set: { status: "expired" } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (updated) await releaseReservedSeat(teamId);
   }
@@ -92,7 +92,7 @@ export async function createTeamInvitation(input: {
       $expr: { $lt: ["$seatsTaken", "$seatCount"] },
     },
     { $inc: { seatsTaken: 1, reservedSeats: 1 } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   if (!reserved) throw new TeamServiceError("All paid team seats are currently assigned or reserved.", 409, "TEAM_SEATS_FULL");
 
@@ -136,7 +136,7 @@ export async function revokeTeamInvitation(input: {
   const invitation = await TeamInvitation.findOneAndUpdate(
     { _id: new Types.ObjectId(input.invitationId), teamId: input.teamId, status: "pending" },
     { $set: { status: "revoked" } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   if (!invitation) return false;
   await releaseReservedSeat(input.teamId);
@@ -189,7 +189,7 @@ export async function acceptTeamInvitation(input: {
     const expired = await TeamInvitation.findOneAndUpdate(
       { _id: invitation._id, status: "pending", expiresAt: { $lte: new Date() } },
       { $set: { status: "expired" } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (expired) await releaseReservedSeat(invitation.teamId);
     throw new TeamServiceError("This team invitation has expired. Ask the owner to send a new one.", 410, "INVITATION_EXPIRED");

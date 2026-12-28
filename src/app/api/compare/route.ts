@@ -9,6 +9,7 @@ import {
   getMaxUploadBytes,
 } from "@/lib/document-extractor";
 import { compareContractVersions } from "@/lib/gemini";
+import { isProviderTimeoutError } from "@/lib/ai-timeout";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { reservePlanScan, releasePlanScan, type PlanScanReservation } from "@/lib/plan-access";
 import { restorePii, scrubPii } from "@/lib/pii-scrubber";
@@ -116,6 +117,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     await releasePlanScan(reservation).catch(() => undefined);
     if (error instanceof DocumentExtractionError) {
       return errorResponse(error.message, error.statusCode, error.code);
+    }
+    if (isProviderTimeoutError(error)) {
+      console.warn("[ContractClear AI] AI provider exceeded the comparison time budget (AI_PROVIDER_TIMEOUT).");
+      return errorResponse("The AI service took too long to compare these documents. Try again shortly or use smaller files.", 504, "AI_PROVIDER_TIMEOUT");
     }
 
     const message = error instanceof Error ? error.message : "Unknown comparison error";

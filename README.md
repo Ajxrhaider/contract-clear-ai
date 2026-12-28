@@ -170,6 +170,9 @@ scripts/
 
 ## Local runtime troubleshooting
 
+- `npm run check:local-setup` reads `.env.local` without displaying credential values. It checks that `AUTH_SECRET` is long enough, parses the MongoDB URI, verifies the database name is `contractclear-test` (warning only if different), and tests DNS SRV resolution for `mongodb+srv` URIs. It does **not** connect to MongoDB, verify the password, inspect Atlas IP access, or modify data.
+- Auth.js `JWTSessionError` / `Invalid Compact JWE` commonly means the browser has an old JWT cookie encrypted with a different `AUTH_SECRET`. Clear site data for `localhost:3000`, keep a stable local-only `AUTH_SECRET` in `.env.local`, restart the dev server, and sign in again. Changing `AUTH_SECRET` invalidates existing sessions.
+- MongoDB `querySrv ENOTFOUND` means the Atlas SRV hostname could not be resolved. Compare the URI hostname privately with the current Atlas **test cluster** Connect dialog, make sure the cluster is running, and retry on a working network/DNS resolver. After SRV resolution succeeds, connectivity can still fail from an incorrect database user/password, missing Atlas Network Access IP allow-list entry, or insufficient database permissions.
 - If `npm run typecheck`, `npm run lint`, or `npm run build` reports that `@paddle/paddle-js`, `@paddle/paddle-node-sdk`, `dotenv`, or `@eslint/js` cannot be found, make sure the Phase 4 `package.json` **and** `package-lock.json` are present, then run `npm ci` from the project root. Use Node.js 22 or newer (required by the current Gemini SDK).
 - `POST /api/analyze` returning `AI_NOT_CONFIGURED` means the AI key/provider setup is missing or rejected. `AI_PROVIDER` supports `gemini` (default; `GEMINI_API_KEY` or `GOOGLE_API_KEY`), `deepseek` (`DEEPSEEK_API_KEY`), or `groq` (`GROQ_API_KEY`); choose a model supported by the selected account. Check current provider access, data terms, and quota. Provider API failures log only a safe error name/status/code—not the key, contract text, or provider response body. Retries and sequential fallbacks may increase usage/cost.
 - Google OAuth must return a verified Google email. For local development, add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI and add the account as a test user if the OAuth consent screen is in testing mode. The sign-in callback validates Google's `email_verified` profile claim.
@@ -269,7 +272,7 @@ The Phase 4 source passed typecheck, ESLint, the production build, and full/prod
 6. Set Paystack secret and 14 matching recurring plan codes; one-off and pack amounts are fixed in the server catalog. Do not expose `PAYSTACK_SECRET_KEY`.
 7. Set Paddle API key, client token, webhook secret, environment, and all 19 generated `PADDLE_PRICE_*` IDs. The client token and `NEXT_PUBLIC_PADDLE_ENVIRONMENT` are public; the API key and webhook secret are server-only.
 8. `CONTRACT_VAULT_ENABLED=false` by default. Only enable after reviewing your privacy/retention obligations.
-9. `MAX_UPLOAD_BYTES` defaults to 4 MiB. `AI_MAX_INPUT_CHARS` defaults to 150,000 characters. `AI_MAX_RETRIES` and `AI_RETRY_BASE_MS` control retry behavior.
+9. `MAX_UPLOAD_BYTES` defaults to 4 MiB. `AI_MAX_INPUT_CHARS` defaults to 150,000 characters. `AI_MAX_RETRIES` and `AI_RETRY_BASE_MS` control retries; `AI_TOTAL_TIMEOUT_MS` (default 45 seconds, capped at 50) bounds the entire provider/fallback chain, and `AI_PROVIDER_TIMEOUT_MS` (default 30 seconds, capped at 40) bounds each provider attempt so the analysis routes can return before their 60-second execution limit.
 
 Do not commit MongoDB credentials, OAuth secrets, Resend/AI keys, provider API secrets, webhook secrets, or generated local Paddle catalog state.
 

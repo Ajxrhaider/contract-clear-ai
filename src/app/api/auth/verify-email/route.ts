@@ -109,7 +109,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const user = await User.findByIdAndUpdate(
       token.userId,
       { $set: { emailVerified: new Date() } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (!user) {
       return NextResponse.json({ error: "The account for this verification link no longer exists." }, { status: 410 });

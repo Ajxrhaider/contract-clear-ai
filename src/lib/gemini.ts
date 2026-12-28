@@ -1,5 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
+import {
+  createAiDeadline,
+  createProviderTimeoutError,
+  isAbortError,
+  isProviderTimeoutError,
+  providerAttemptTimeout,
+} from "@/lib/ai-timeout";
 
 export const RiskLevelSchema = z.enum(["LOW", "MODERATE", "HIGH", "CRITICAL"]);
 export const ClauseStatusSchema = z.enum(["GREEN", "AMBER", "RED"]);
@@ -557,7 +564,7 @@ function errorChainText(error: unknown): string {
 }
 
 function isNetworkFailure(error: unknown): boolean {
-  return /fetch failed|network|socket|timeout|timed out|econnreset|econnrefused|etimedout|enotfound|eai_again|und_err_connect_timeout|und_err_socket/i.test(
+  return /fetch failed|network|socket|timeout|timed out|abort|econnreset|econnrefused|etimedout|enotfound|eai_again|und_err_connect_timeout|und_err_socket/i.test(
     errorChainText(error),
   );
 }
@@ -574,6 +581,7 @@ function isFallbackEligible(error: unknown): boolean {
 
 /** Do not repeatedly retry quota exhaustion; move on to the next configured target. */
 function isRetryableOnSameTarget(error: unknown): boolean {
+  if (isProviderTimeoutError(error)) return false;
   const status = errorStatus(error);
   if (status === 429) return false;
   if (status === 408 || status === 425 || (status !== null && status >= 500)) return true;
@@ -640,9 +648,11 @@ function responseTextFromGemini(response: { text?: string }): string {
   return text;
 }
 
-const PROVIDER_REQUEST_TIMEOUT_MS = 65_000;
-
-async function requestGemini(target: ProviderTarget, request: StructuredRequest): Promise<string> {
+async function requestGemini(
+  target: ProviderTarget,
+  request: StructuredRequest,
+  timeoutMs: number,
+): Promise<string> {
   const apiKey = cleanEnv(process.env.GEMINI_API_KEY) ?? cleanEnv(process.env.GOOGLE_API_KEY);
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured.");
 
@@ -657,11 +667,12 @@ async function requestGemini(target: ProviderTarget, request: StructuredRequest)
         responseJsonSchema: request.responseJsonSchema,
         temperature: 0.1,
         maxOutputTokens: positiveIntegerFromEnv("AI_MAX_OUTPUT_TOKENS", 8192, 32768),
-        abortSignal: AbortSignal.timeout(PROVIDER_REQUEST_TIMEOUT_MS),
+        abortSignal: AbortSignal.timeout(timeoutMs),
       },
     });
     return responseTextFromGemini(response);
   } catch (error) {
+    if (isAbortError(error)) throw createProviderTimeoutError("gemini");
     if (errorStatus(error) === null && isNetworkFailure(error)) {
       throw createTransportError("gemini", error);
     }
@@ -678,7 +689,11 @@ interface DeepSeekChatResponse {
   error?: { message?: string; type?: string; code?: string | number };
 }
 
-async function requestDeepSeek(target: ProviderTarget, request: StructuredRequest): Promise<string> {
+async function requestDeepSeek(
+  target: ProviderTarget,
+  request: StructuredRequest,
+  timeoutMs: number,
+): Promise<string> {
   const apiKey = cleanEnv(process.env.DEEPSEEK_API_KEY);
   if (!apiKey) throw new Error("DEEPSEEK_API_KEY is not configured.");
 
@@ -706,9 +721,10 @@ async function requestDeepSeek(target: ProviderTarget, request: StructuredReques
           { role: "user", content: request.userPrompt },
         ],
       }),
-      signal: AbortSignal.timeout(PROVIDER_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
+    if (isAbortError(error)) throw createProviderTimeoutError("deepseek");
     if (isNetworkFailure(error)) throw createTransportError("deepseek", error);
     throw error;
   }
@@ -764,7 +780,11 @@ function groqStrictSchema(schema: unknown): unknown {
   );
 }
 
-async function requestGroq(target: ProviderTarget, request: StructuredRequest): Promise<string> {
+async function requestGroq(
+  target: ProviderTarget,
+  request: StructuredRequest,
+  timeoutMs: number,
+): Promise<string> {
   const apiKey = cleanEnv(process.env.GROQ_API_KEY);
   if (!apiKey) throw new Error("GROQ_API_KEY is not configured.");
 
@@ -795,9 +815,10 @@ async function requestGroq(target: ProviderTarget, request: StructuredRequest): 
           { role: "user", content: request.userPrompt },
         ],
       }),
-      signal: AbortSignal.timeout(PROVIDER_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
+    if (isAbortError(error)) throw createProviderTimeoutError("groq");
     if (isNetworkFailure(error)) throw createTransportError("groq", error);
     throw error;
   }
@@ -820,14 +841,18 @@ async function requestGroq(target: ProviderTarget, request: StructuredRequest): 
   return text;
 }
 
-async function requestProvider(target: ProviderTarget, request: StructuredRequest): Promise<string> {
+async function requestProvider(
+  target: ProviderTarget,
+  request: StructuredRequest,
+  timeoutMs: number,
+): Promise<string> {
   switch (target.provider) {
     case "gemini":
-      return requestGemini(target, request);
+      return requestGemini(target, request, timeoutMs);
     case "deepseek":
-      return requestDeepSeek(target, request);
+      return requestDeepSeek(target, request, timeoutMs);
     case "groq":
-      return requestGroq(target, request);
+      return requestGroq(target, request, timeoutMs);
   }
 }
 
@@ -835,22 +860,27 @@ async function runTargetWithRetry<T>(
   target: ProviderTarget,
   request: StructuredRequest,
   schema: z.ZodType<T>,
+  deadline: number,
 ): Promise<T> {
   const maxRetries = positiveIntegerFromEnv("AI_MAX_RETRIES", 3, 6);
   const baseDelay = positiveIntegerFromEnv("AI_RETRY_BASE_MS", 750, 10_000);
   let lastError: unknown;
 
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    const timeoutMs = providerAttemptTimeout(deadline);
+    if (timeoutMs <= 0) throw createProviderTimeoutError(target.provider);
     try {
-      const rawText = await requestProvider(target, request);
+      const rawText = await requestProvider(target, request, timeoutMs);
       const parsed = parseJsonText(rawText);
       return schema.parse(parsed);
     } catch (error) {
       lastError = error;
       if (attempt === maxRetries || !isRetryableOnSameTarget(error)) break;
-      const backoff = Math.min(baseDelay * 2 ** attempt, 20_000);
+      const remainingMs = Math.max(0, deadline - Date.now());
+      if (remainingMs <= 0) break;
+      const backoff = Math.min(baseDelay * 2 ** attempt, 20_000, remainingMs);
       const jitter = Math.floor(Math.random() * Math.min(250, Math.max(1, backoff / 5)));
-      await wait(backoff + jitter);
+      await wait(Math.min(backoff + jitter, remainingMs));
     }
   }
 
@@ -861,13 +891,14 @@ async function runStructuredRequest<T>(
   request: StructuredRequest,
   schema: z.ZodType<T>,
 ): Promise<T> {
+  const deadline = createAiDeadline();
   return enqueue(async () => {
     const targets = getProviderTargets();
     let lastError: unknown;
 
     for (const [index, target] of targets.entries()) {
       try {
-        return await runTargetWithRetry(target, request, schema);
+        return await runTargetWithRetry(target, request, schema, deadline);
       } catch (error) {
         lastError = error;
         const isLastTarget = index === targets.length - 1;
