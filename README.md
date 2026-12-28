@@ -164,7 +164,7 @@ scripts/
 
 - Auth.js uses JWT sessions and synchronizes Google/verified-Credentials sign-ins with MongoDB `User` state.
 - Google OAuth is optional. Add `https://YOUR_DOMAIN/api/auth/callback/google` to the Google OAuth authorized redirect URI list.
-- Credentials registration requires a 12-character minimum password and a Resend verification email. Unverified accounts cannot sign in. Verification tokens are hashed, one-use, and expire after 24 hours.
+- Credentials registration requires a 12-character minimum password and a Resend verification email. Unverified accounts cannot sign in. Verification tokens are hashed, one-use, and expire after 24 hours. Users can request a replacement link from sign-in or the registration confirmation screen; resend responses do not disclose whether an email is registered and are rate-limited.
 - Registration and authentication have process-local burst limits. They help limit bursts in one Node isolate but are not a global production rate limiter; add an edge/WAF or shared store before high-volume public launch.
 - Vault is off by default. Enabling it requires Pro/Lifetime entitlement, `CONTRACT_VAULT_ENABLED=true`, and explicit user consent. Turning it off deletes retained Vault reports.
 
