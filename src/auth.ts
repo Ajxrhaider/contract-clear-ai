@@ -114,7 +114,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             contractVaultEnabled: false,
           },
         },
-        { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
+        { upsert: true, returnDocument: "after", runValidators: true, setDefaultsOnInsert: true },
       ).exec();
       return true;
     },

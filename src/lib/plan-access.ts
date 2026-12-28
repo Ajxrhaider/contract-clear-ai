@@ -66,7 +66,7 @@ async function reserveTeamScan(teamId: Types.ObjectId, userId: Types.ObjectId): 
       $expr: { $lt: ["$scansUsed", "$scanQuota"] },
     },
     { $inc: { scansUsed: 1 } },
-    { new: true },
+    { returnDocument: "after" },
   ).exec();
   return updated ? { kind: "team", teamId: updated._id, quotaResetsAt: updated.quotaResetsAt ?? null } : null;
 }
@@ -94,7 +94,7 @@ async function reserveCredit(userId: Types.ObjectId): Promise<PlanScanReservatio
     const consumed = await ScanCreditGrant.findOneAndUpdate(
       { _id: candidate._id, creditsRemaining: { $gt: 0 }, expiresAt: { $gt: now } },
       { $inc: { creditsRemaining: -1 } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (consumed) return { kind: "credit", userId, grantId: consumed._id };
   }
@@ -129,7 +129,7 @@ export async function reservePlanScan(user: {
         $expr: { $lt: ["$scansUsed", "$scanQuota"] },
       },
       { $inc: { scansUsed: 1 } },
-      { new: true },
+      { returnDocument: "after" },
     ).exec();
     if (reserved) return { kind: "user", userId: reserved._id, plan: reserved.plan, quotaResetsAt: reserved.quotaResetsAt ?? null };
   }

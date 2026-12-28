@@ -54,6 +54,20 @@ Put settings in cPanel's **test application's environment-variable UI** if avail
 | `PADDLE_API_KEY` | Optional Paddle sandbox API key; never use a live key on the test app |
 | `PADDLE_WEBHOOK_SECRET` | Optional secret for the test/sandbox notification destination |
 
+### Test Atlas verification (manual, test-only)
+
+Before configuring the app, verify the separate Atlas database named exactly `contractclear-test` with:
+
+```sh
+MONGODB_URI='(set privately in your shell; do not paste into chat or commit)' npm run verify:mongodb:test
+```
+
+The script refuses any other database name, never prints the URI, credentials, or raw MongoDB driver errors, and does not build or modify application indexes. It checks connectivity, commits an insert/update transaction using a uniquely keyed synthetic record in the dedicated `_test_connectivity_checks` collection, deletes that record in a `finally` cleanup, and compares all declared model indexes with Atlas—including the `ContractReport.expireAt` zero-second TTL index (`contract_report_expire_at_ttl`). TTL deletion is asynchronous; this script checks index configuration, not actual expiry timing. Missing indexes are reported but not repaired; have a reviewed migration/admin operation apply them, then rerun.
+
+Use an Atlas database user dedicated to this test database, with `readWrite` on `contractclear-test`. The scratch collection must be creatable on first run (Atlas built-in `readWrite` includes create-collection rights). Transactions require a replica-set-capable Atlas cluster; add the client's current outbound IP to the Atlas network access list. No Atlas access was made as part of this preparation. Never use production credentials or data.
+
+Environment variable needed to run the verifier: `MONGODB_URI` (the URI must name `contractclear-test`). The app separately uses `MONGOOSE_AUTO_INDEX=true` to create declared indexes automatically at app startup; do not rely on startup index creation as a substitute for running this read-only index verification. The verifier itself sets auto-indexing off.
+
 ### Server-side configuration (not secrets, still do not expose unnecessarily)
 
 | Variable | Test purpose |
@@ -65,7 +79,7 @@ Put settings in cPanel's **test application's environment-variable UI** if avail
 | `EMAIL_FROM` | Verified test sender identity; not a credential |
 | `AI_PROVIDER`, `AI_MODEL`, `GEMINI_MODEL`, `DEEPSEEK_MODEL`, `GROQ_MODEL` | Select and name the test provider/model; selecting a paid model can incur API charges |
 | `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL`, `GEMINI_FALLBACK_MODEL`, `AI_FALLBACK_MODELS` | Optional sequential model fallbacks. Each attempted fallback/retry may add cost; keep empty for first tests |
-| `AI_MAX_RETRIES`, `AI_RETRY_BASE_MS`, `AI_MAX_OUTPUT_TOKENS`, `AI_MAX_INPUT_CHARS` | Retry, delay, output and input bounds; keep conservative and monitor usage |
+| `AI_MAX_RETRIES`, `AI_RETRY_BASE_MS`, `AI_TOTAL_TIMEOUT_MS`, `AI_PROVIDER_TIMEOUT_MS`, `AI_MAX_OUTPUT_TOKENS`, `AI_MAX_INPUT_CHARS` | Retry/delay, total/provider time budgets, output and input bounds; keep conservative and monitor usage |
 | `DEEPSEEK_BASE_URL` | API base URL; leave at the documented default unless a reviewed endpoint is required |
 | `GOOGLE_CLIENT_ID` | Optional test OAuth client ID; configure callback `https://contractclear-test.hizakilabs.com/api/auth/callback/google` in Google Cloud |
 | `MONGOOSE_AUTO_INDEX` | Keep `true` on the isolated test database so declared indexes (including TTL) are created |
