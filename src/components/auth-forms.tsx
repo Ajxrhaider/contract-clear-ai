@@ -45,7 +45,9 @@ export function SignInForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
+  const [resendPending, setResendPending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -61,6 +63,7 @@ export function SignInForm() {
     event.preventDefault();
     setPending(true);
     setError("");
+    setNotice("");
     try {
       const result = await signIn("credentials", {
         email: email.trim(),
@@ -78,6 +81,29 @@ export function SignInForm() {
     } catch {
       setError("Sign-in is temporarily unavailable. Please try again.");
       setPending(false);
+    }
+  }
+
+  async function resendVerification() {
+    setResendPending(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const result = (await response.json()) as { message?: string; error?: string };
+      if (!response.ok) {
+        setError(result.error || "The verification email could not be requested.");
+        return;
+      }
+      setNotice(result.message || "If the account needs verification, a new link will be sent shortly.");
+    } catch {
+      setError("The verification request could not be sent. Check your connection and try again.");
+    } finally {
+      setResendPending(false);
     }
   }
 
@@ -109,6 +135,8 @@ export function SignInForm() {
               {pending ? "Signing in…" : "Sign in securely"} {!pending ? <ArrowRight size={15} /> : null}
             </button>
           </form>
+          {notice ? <div className="info-banner" role="status" aria-live="polite">{notice}</div> : null}
+          {email.trim() ? <button className="button button-quiet button-small auth-resend" type="button" onClick={() => void resendVerification()} disabled={pending || resendPending}>{resendPending ? "Requesting a new link…" : "Resend verification email"}</button> : null}
           <p className="auth-switch">New to ContractClear AI? <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`}>Create an account</Link></p>
           <p className="auth-legal"><LockKeyhole size={12} /> Your account data is protected by secure session cookies.</p>
         </div>
@@ -124,7 +152,9 @@ export function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pending, setPending] = useState(false);
+  const [resendPending, setResendPending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [sent, setSent] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -151,6 +181,29 @@ export function RegisterForm() {
     }
   }
 
+  async function resendVerification() {
+    setResendPending(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const result = (await response.json()) as { message?: string; error?: string };
+      if (!response.ok) {
+        setError(result.error || "The verification email could not be requested.");
+        return;
+      }
+      setNotice(result.message || "If the account needs verification, a new link will be sent shortly.");
+    } catch {
+      setError("The verification request could not be sent. Check your connection and try again.");
+    } finally {
+      setResendPending(false);
+    }
+  }
+
   if (sent) {
     return (
       <div className="auth-page">
@@ -161,6 +214,9 @@ export function RegisterForm() {
             <h2>Check your inbox</h2>
             <p>If the address can be registered, a one-time verification link has been sent. Open it to verify your email, then sign in.</p>
             <div className="info-banner"><LockKeyhole size={15} /> The verification link expires after 24 hours and is used only once.</div>
+            {error ? <div className="error-banner" role="alert">{error}</div> : null}
+            {notice ? <div className="info-banner" role="status" aria-live="polite">{notice}</div> : null}
+            <button className="button button-secondary" type="button" onClick={() => void resendVerification()} disabled={resendPending}>{resendPending ? "Requesting a new link…" : "Resend verification email"}</button>
             <p className="auth-switch"><Link href={`/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`}>Go to sign in</Link></p>
           </div>
         </section>
